@@ -1,1 +1,40 @@
 TP03_IA_Papeterie_Lemaire_etudiant Commit changes
+recapitulatif des taches accomplies sur supabase:
+--SELECT COUNT(*) FROM client;
+-- voir 24
+--SELECT COUNT(*) FROM ligne_commande;
+-- voir 148
+/*
+SELECT categorie_id, COUNT(*) As nb_produits, ROUND(AVG(prix), 2) AS prix_moyen
+FROM produit
+GROUP BY categorie_id
+HAVING nb_produits > 2;
+*/
+-- affiche erreur: column "nb_produits" does not exist
+
+--SELECT ville, COUNT(*) FROM client GROUP BY ville order by ville ASC;
+
+/*
+SELECT
+    c.canal,
+    COUNT(DISTINCT c.id) AS nombre_commandes_livrees,
+    ROUND(
+        SUM(
+            lc.quantite * p.prix
+            * (1 - COALESCE(lc.remise, 0) / 100.0)
+        )
+    ) AS chiffre_affaires
+FROM commande c
+JOIN ligne_commande lc
+    ON c.id = lc.commande_id
+JOIN produit p
+    ON lc.produit_id = p.id
+WHERE c.statut = 'livrée'
+GROUP BY c.canal
+ORDER BY chiffre_affaires DESC;
+*/
+
+--ALTER TABLE client ENABLE ROW LEVEL SECURITY;
+-- success. No rows returned
+--SELECT COUNT(*) FROM client
+-- affiche 24 lignes
